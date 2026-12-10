@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State AI Safety Jobs</title>
+<meta name="description" content="Open roles at the California and New York agencies enforcing the first state laws on frontier AI safety, SB 53 and the RAISE Act. Maintained by Secure AI Project.">
+<meta property="og:title" content="State AI Safety Jobs">
+<meta property="og:description" content="Open roles at the agencies enforcing California's SB 53 and New York's RAISE Act.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23e6f5c8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public job board for candidates, calm and exact
+   IDEA a transit timetable: closing dates hang in a left column like departure times
+   PICTURE the live list of open roles itself, sorted by deadline, at the top
+   COLOUR deep transit green header, white body, lime-white highlights, coral for closing soon
+   TYPE Inter Tight 700 for dates and titles + Inter for text
+   LAYOUT green band with title and figures; signup band; filters; timetable rows; on phones date sits above each role */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1613);--ink:light-dark(#0d1f1b,#e6efeb);--mute:light-dark(#4a5d57,#9db1aa);--line:light-dark(#d6e0db,#22332d);--soft:light-dark(#f1f6f3,#111f1b);--hdr:light-dark(#00463c,#08362e);--lime:#e6f5c8;--hot:light-dark(#b8361f,#ff8b77);--hotbg:light-dark(#ffe3dd,#3a1a14);--link:light-dark(#00463c,#bfe8a0)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:var(--link)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:#00463c;padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#roles">Skip to open roles</a>
+
+<style>
+.hdr{background:var(--hdr);color:#fff}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-bottom:clamp(28px,5vw,56px)}
+.brand{font:700 18px/1.2 "Inter Tight",Inter,sans-serif;color:var(--lime);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.top nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a:focus-visible{border-color:var(--lime);outline:none}
+.hdr h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;text-wrap:balance;max-width:17em}
+.lede{font-size:17px;max-width:40em;margin:18px 0 0;color:#e8f2ee}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(230,245,200,.35)}
+.figs div{padding:16px 20px 4px 0}
+.figs .big{display:block;font-size:clamp(30px,3.6vw,40px);line-height:1.05;color:var(--lime);white-space:nowrap}
+.figs span:last-child{font-size:14px;color:#d3e6de}
+</style>
+<header class="hdr band">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#roles">State AI Safety Jobs</a>
+      <nav aria-label="Page sections"><a href="#join">Join the candidate list</a><a href="#roles">Open roles</a><a href="#about">About this list</a></nav>
+    </div>
+    <h1>Help enforce the first state laws on frontier AI safety</h1>
+    <p class="lede">California's SB 53 and New York's RAISE Act require the largest AI developers to publish safety frameworks and report critical safety incidents. The agencies enforcing them are hiring now. These are the open roles we know of.</p>
+    <div class="figs">
+      <div><span class="big" id="fCount">–</span><span>open roles</span></div>
+      <div><span class="big" id="fNext">–</span><span id="fNextSub">next deadline</span></div>
+      <div><span class="big">CA &amp; NY</span><span>Attorneys General, Cal OES, NY DFS</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.join{background:var(--soft);border-bottom:1px solid var(--line)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,4vw,56px);align-items:start}
+.join h2{font-size:clamp(24px,3vw,30px);line-height:1.1;text-wrap:balance}
+.join p{margin:12px 0 0;max-width:30em}
+.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:22px;background:var(--hdr);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.cta:hover{filter:brightness(1.15)}
+.cta:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+.formbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.formbox iframe{display:block;width:100%;height:620px;border:0;background:transparent}
+@media(max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}.formbox iframe{height:560px}}
+</style>
+<section id="join" class="join band" aria-labelledby="hJoin">
+  <div class="wrap">
+    <div>
+      <h2 id="hJoin">Not seeing the right role?</h2>
+      <p>Join our candidate list and we'll match you to roles as agencies post them.</p>
+      <a class="cta" href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form" target="_blank" rel="noopener">Open the signup form</a>
+      <p class="small">If the form doesn't show here, use the button to open it in a new tab.</p>
+    </div>
+    <div class="formbox">
+      <iframe src="https://airtable.com/embed/appRgfGy30cw2pGil/pag782FARZKkf6D01/form" title="Secure AI Project candidate signup form" loading="eager"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.grp b{font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
+.grp button{font:500 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.grp button:hover{border-color:var(--hdr)}
+.grp button[aria-pressed=true]{background:var(--hdr);border-color:var(--hdr);color:#fff}
+.grp button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.upd{margin-left:auto;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.upd{margin-left:0}}
+</style>
+<main id="roles" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="bar" role="group" aria-label="Filter roles">
+      <div class="grp" id="gState"><b>State</b>
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="CA" aria-pressed="false">California</button>
+        <button type="button" data-v="NY" aria-pressed="false">New York</button>
+      </div>
+      <div class="grp" id="gField"><b>Field</b>
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="legal" aria-pressed="false">Legal</button>
+        <button type="button" data-v="tech" aria-pressed="false">Technical</button>
+        <button type="button" data-v="policy" aria-pressed="false">Policy and research</button>
+      </div>
+      <span class="upd" id="upd">Updated automatically from our tracker</span>
+    </div>
+
+<style>
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sec h2{font-size:28px;line-height:1.1}
+.sec>p{margin:6px 0 4px;color:var(--mute);max-width:44em}
+.role{display:grid;grid-template-columns:9.5rem minmax(0,1fr) auto;gap:10px 28px;padding:26px 0;border-top:1px solid var(--line)}
+.list>.role:first-child{border-top-color:var(--ink)}
+.when .big{display:block;font-size:30px;line-height:1.05;white-space:nowrap}
+.when .yr{display:block;font-size:14px;color:var(--mute)}
+.left{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--mute)}
+.left.hot{color:var(--hot);background:var(--hotbg);padding:3px 9px;border-radius:12px}
+.org{font-size:14px;color:var(--mute);margin:0 0 4px}
+.org strong{color:var(--ink);font-weight:600}
+.role h3{font-size:21px;line-height:1.2}
+.does{margin:8px 0 0;max-width:44em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:4px 11px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.chips .pay{font-weight:600}
+.req{margin:12px 0 0;max-width:46em;font-size:15px}
+.req summary{cursor:pointer;font-weight:600;color:var(--link);min-height:32px;display:flex;align-items:center}
+.req summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.req p{margin:6px 0 0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-line}
+.go{align-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--hdr);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.go:hover{filter:brightness(1.15)}
+.go:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.empty{padding:28px 0;margin:0;color:var(--mute);border-top:1px solid var(--line)}
+.err{padding:20px 22px;margin-top:28px;border-radius:12px;background:var(--hotbg);color:var(--ink);border:1px solid var(--line)}
+.err strong{color:var(--hot)}
+.err p{margin:6px 0 0}
+@media(max-width:760px){.role{grid-template-columns:minmax(0,1fr)}.when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.when .big{display:inline;font-size:24px}.left{margin-top:0}.go{justify-self:start}}
+</style>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <section class="sec" aria-labelledby="hCore">
+      <h2 id="hCore">Core enforcement roles</h2>
+      <p>Positions in the units that enforce or implement SB 53 and the RAISE Act.</p>
+      <div class="list" id="core"><p class="empty">Loading open roles…</p></div>
+    </section>
+    <section class="sec" aria-labelledby="hRel">
+      <h2 id="hRel">Related roles</h2>
+      <p>Positions next to that work, such as senior advisors and neighboring bureaus.</p>
+      <div class="list" id="rel"><p class="empty">Loading open roles…</p></div>
+    </section>
+    <noscript><p class="err">This list needs JavaScript to load the latest roles. You can still <a href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form">join our candidate list</a>.</p></noscript>
+  </div>
+</main>
+
+<style>
+.about{background:var(--soft);border-top:1px solid var(--line)}
+.about h2{font-size:28px;line-height:1.1;margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:24px 48px}
+.cols h3{font-size:18px;margin-bottom:6px}
+.cols p{margin:0 0 10px;max-width:40em}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section id="about" class="about band">
+  <div class="wrap">
+    <h2>About this list</h2>
+    <div class="cols">
+      <div>
+        <h3>How roles are chosen</h3>
+        <p>We check postings at the California Department of Justice, Cal OES, the New York Attorney General and the New York Department of Financial Services, plus fellowships placed in those agencies. A role is listed when its posting or its unit's remit covers enforcing or implementing frontier AI safety law.</p>
+        <p>New roles appear here as we find them, and roles drop off automatically once their closing date passes.</p>
+      </div>
+      <div>
+        <h3>Before you apply</h3>
+        <p>We don't work for these agencies and aren't part of their hiring. Apply through each official posting, and confirm deadlines and requirements there, since agencies change them.</p>
+        <p>Most roles require US work authorization. The New York Attorney General's attorney roles also require US citizenship and New York residency, or a plan to move.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Maintained by Secure AI Project. Not affiliated with any state agency.</div></footer>
+
+<script>
+{
+// The published CSV of the tracker's "Website feed" tab. Everything on this page comes from it.
+const FEED_URL='__FEED_URL__';
+const SIGNUP_URL='https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// RFC 4180 CSV: quoted fields may hold commas, quotes ("") and line breaks.
+const parseCSV=text=>{
+  const rows=[];let row=[],f='',q=false,i=0;
+  text=String(text).replace(/^﻿/,'');
+  while(i<text.length){
+    const c=text[i];
+    if(q){
+      if(c==='"'){if(text[i+1]==='"'){f+='"';i+=2;continue}q=false;i++;continue}
+      f+=c;i++;continue;
+    }
+    if(c==='"'){q=true;i++;continue}
+    if(c===','){row.push(f);f='';i++;continue}
+    if(c==='\r'){i++;continue}
+    if(c==='\n'){row.push(f);rows.push(row);row=[];f='';i++;continue}
+    f+=c;i++;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+};
+
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+// Closing dates are calendar days in the visitor's own time zone, never UTC.
+const parseDate=s=>{
+  s=String(s||'').trim();let m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)))return new Date(+m[1],m[2]-1,+m[3]);
+  if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)))return new Date(+m[3],m[1]-1,+m[2]);
+  return null;
+};
+const days=d=>d?Math.round((d-today)/864e5):Infinity;
+const mon=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const leftTxt=n=>n===0?'Closes today':n===1?'1 day left':n+' days left';
+
+const AGENCY={
+  'NY|attorney general':'New York Attorney General',
+  'NY|dfs':'New York Department of Financial Services',
+  'CA|doj':'California Department of Justice',
+  'CA|attorney general':'California Department of Justice',
+  'CA|cal oes':'California Governor’s Office of Emergency Services (Cal OES)',
+  'CA|cal oes (via ccst)':'Cal OES, through the California Council on Science and Technology',
+  'CA|dept of technology (via ccst)':'California Department of Technology, through the California Council on Science and Technology'
+};
+const agencyName=(st,a)=>AGENCY[st+'|'+a.trim().toLowerCase()]||a;
+
+const fieldOf=t=>{
+  if(/attorney|counsel/i.test(t))return 'legal';
+  if(/\b(analyst|data|technologist|engineer)/i.test(t)||/\bIT\b/.test(t))return 'tech';
+  return 'policy';
+};
+const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return ''}};
+
+const toRoles=rows=>{
+  if(!rows.length)throw new Error('empty feed');
+  const h=rows[0].map(x=>x.trim().toLowerCase());
+  const col=name=>h.indexOf(name);
+  const need=['state','title','relevance','closes'];
+  if(need.some(n=>col(n)<0))throw new Error('feed is missing expected columns');
+  const get=(r,name)=>{const i=col(name);return i<0?'':String(r[i]??'').trim()};
+  return rows.slice(1).map(r=>{
+    const st=get(r,'state').toUpperCase(),rel=get(r,'relevance'),title=get(r,'title');
+    const closeStr=get(r,'closes'),close=parseDate(closeStr);
+    return {st,title,tier:rel==='Direct'?'core':rel==='Adjacent'?'rel':'',
+      agency:agencyName(st,get(r,'agency')),unit:get(r,'unit'),pay:get(r,'salary'),
+      url:safeUrl(get(r,'posting link')),does:get(r,'public summary'),req:get(r,'requirements'),
+      close,bad:closeStr!==''&&!close,field:fieldOf(title)};
+  }).filter(r=>r.title&&r.tier&&!r.bad&&days(r.close)>=0)
+    .sort((a,b)=>days(a.close)-days(b.close)||a.title.localeCompare(b.title));
+};
+
+const row=r=>{
+  const n=days(r.close);
+  const when=r.close
+    ?`<span class="big">${esc(mon(r.close))}</span>${r.close.getFullYear()!==today.getFullYear()?`<span class="yr">${r.close.getFullYear()}</span>`:''}<span class="left${n<=10?' hot':''}">${esc(leftTxt(n))}</span>`
+    :`<span class="big">Rolling</span><span class="left">Open until filled</span>`;
+  const chips=r.pay?`<ul class="chips"><li class="pay">${esc(r.pay)}</li></ul>`:'';
+  const req=r.req?`<details class="req"><summary>Requirements and how to apply</summary><p>${esc(r.req)}</p></details>`:'';
+  const go=r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">View posting</a>`:'';
+  return `<article class="role">
+    <div class="when">${when}</div>
+    <div>
+      <p class="org"><strong>${esc(r.agency)}</strong>${r.unit?', '+esc(r.unit):''}</p>
+      <h3>${esc(r.title)}</h3>
+      ${r.does?`<p class="does">${esc(r.does)}</p>`:''}
+      ${chips}
+      ${req}
+    </div>
+    ${go}
+  </article>`;
+};
+
+let open=[],st='all',fd='all';
+const draw=()=>{
+  const pick=open.filter(r=>(st==='all'||r.st===st)&&(fd==='all'||r.field===fd));
+  for(const id of ['core','rel']){
+    const list=pick.filter(r=>r.tier===id);
+    $(id).innerHTML=list.length?list.map(row).join(''):'<p class="empty">No open roles match these filters.</p>';
+  }
+};
+const bind=(gid,set)=>{
+  const g=$(gid);
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));
+    set(b.dataset.v);draw();
+  });
+};
+bind('gState',v=>{st=v});
+bind('gField',v=>{fd=v});
+
+const figures=()=>{
+  $('fCount').textContent=open.length;
+  const dated=open.filter(r=>r.close);
+  if(dated.length){
+    const n=days(dated[0].close);
+    $('fNext').textContent=mon(dated[0].close);
+    $('fNextSub').textContent='next deadline, '+(n===0?'today':'in '+n+(n===1?' day':' days'));
+  }else if(open.length){$('fNext').textContent='Rolling';$('fNextSub').textContent='no fixed deadlines'}
+};
+
+const fail=()=>{
+  $('msg').innerHTML=`<div class="err"><strong>We couldn't load the list of open roles just now.</strong><p>Please refresh the page in a minute. In the meantime you can <a href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">join our candidate list</a> and we'll tell you about roles as agencies post them.</p></div>`;
+  for(const id of ['core','rel'])$(id).innerHTML='<p class="empty">Roles are unavailable right now.</p>';
+};
+
+(async()=>{
+  try{
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
+    const res=await fetch(FEED_URL,{cache:'no-store',signal:ctl.signal,credentials:'omit'});
+    clearTimeout(t);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const text=await res.text();
+    if(/^\s*</.test(text))throw new Error('feed returned HTML, not CSV');
+    open=toRoles(parseCSV(text));
+    figures();draw();
+  }catch(e){console.error('Could not load roles:',e);fail()}
+})();
+}
+</script>
+</body>
+</html>
