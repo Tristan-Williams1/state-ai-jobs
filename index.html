@@ -291,8 +291,9 @@ const row=r=>{
   </article>`;
 };
 
-let open=[],st='all',fd='all';
+let open=[],st='all',fd='all',failed=false;
 const draw=()=>{
+  if(failed)return;
   const pick=open.filter(r=>(st==='all'||r.st===st)&&(fd==='all'||r.field===fd));
   for(const id of ['core','rel']){
     const list=pick.filter(r=>r.tier===id);
@@ -321,6 +322,7 @@ const figures=()=>{
 };
 
 const fail=()=>{
+  failed=true;
   $('msg').innerHTML=`<div class="err"><strong>We couldn't load the list of open roles just now.</strong><p>Please refresh the page in a minute. In the meantime you can <a href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">join our candidate list</a> and we'll tell you about roles as agencies post them.</p></div>`;
   for(const id of ['core','rel'])$(id).innerHTML='<p class="empty">Roles are unavailable right now.</p>';
 };
