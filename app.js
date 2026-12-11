@@ -3,7 +3,7 @@
 {
 // The published CSV of the tracker's "Website feed" tab. Everything on this page comes from it.
 const FEED_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSWQqoTtPGuMfZ4PuD72SyN_g2upPJC_HEPJ_-DnvNOlN-ZDdS9kC1UfF_iE74SF2gNqNjP5PsnOfpx/pub?gid=7&single=true&output=csv';
-const SIGNUP_URL='https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form';
+const SIGNUP_URL='https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form?prefill_Lead%20Source=Microsite&hide_Lead%20Source=true';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -151,7 +151,7 @@ $('showForm').addEventListener('click',()=>{
   const box=$('formbox');
   if(!box.querySelector('iframe')){
     const f=document.createElement('iframe');
-    f.src='https://airtable.com/embed/appRgfGy30cw2pGil/pag782FARZKkf6D01/form';
+    f.src='https://airtable.com/embed/appRgfGy30cw2pGil/pag782FARZKkf6D01/form?prefill_Lead%20Source=Microsite&hide_Lead%20Source=true';
     f.title='Secure AI Project talent database signup form';
     box.replaceChildren(f);box.classList.add('on');
   }
