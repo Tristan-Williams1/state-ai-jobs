@@ -16,5 +16,6 @@ To hide a role from the site, tick its "Hide from website" box (column Q). Untic
 
 - `index.html`: the page's markup, styles and security policy.
 - `app.js`: loads the published CSV (`FEED_URL` at the top) and draws the role list.
+- `analytics.js`: anonymous, cookieless visit and click counts through PostHog.
 - `CLAUDE.md`: rules and test steps for anyone editing the site with Claude Code.
 - `CNAME`: the custom domain. Don't delete it.

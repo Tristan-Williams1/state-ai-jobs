@@ -90,7 +90,7 @@ const row=r=>{
   const req=r.req?`<details class="req"><summary>Requirements and how to apply</summary><p>${esc(r.req)}</p></details>`:'';
   const pdf=r.url&&/\.pdf$/i.test(new URL(r.url).pathname);
   const go=r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">View official posting<span class="sr"> for ${esc(r.title)}${pdf?', PDF':''} (opens in new tab)</span>${pdf?'<span class="pdf" aria-hidden="true">PDF</span>':''}${ARROW}</a>`:'';
-  return `<article class="role">
+  return `<article class="role" data-st="${esc(r.st)}" data-tier="${esc(r.tier)}">
     <div class="main">
       <h3>${esc(r.title)}</h3>
       <p class="org"><strong>${esc(r.agency)}</strong>${r.unit?', '+esc(r.unit):''}</p>
@@ -124,13 +124,26 @@ const resetAll=()=>{
   for(const g of ['gState','gField'])for(const x of $(g).querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v==='all'));
   draw();
 };
-document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
+// Anonymous usage counts (see analytics.js). Never send personal data. If PostHog is blocked, these do nothing.
+const track=(name,props)=>{try{window.posthog&&window.posthog.capture(name,props)}catch{}};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-reset]')){resetAll();track('filters_reset');return}
+  const go=e.target.closest('a.go');
+  if(go){
+    const card=go.closest('.role');
+    track('posting_clicked',{role:card.querySelector('h3').textContent,agency:card.querySelector('.org strong').textContent,state:card.dataset.st,section:card.dataset.tier==='core'?'direct':'related',posting_url:go.href});
+    return;
+  }
+  const a=e.target.closest('a[href^="https://airtable.com/"], a[href="#join"]');
+  if(a)track('signup_opened',{method:a.getAttribute('href')==='#join'?'jump_to_signup':'new_tab'});
+});
 const bind=(gid,set)=>{
   const g=$(gid);
   g.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));
     set(b.dataset.v);draw();
+    track('filter_changed',{filter:gid==='gState'?'state':'field',value:b.dataset.v});
   });
 };
 bind('gState',v=>{st=v});
@@ -143,6 +156,7 @@ $('showForm').addEventListener('click',()=>{
     box.replaceChildren(f);box.classList.add('on');
   }
   box.querySelector('iframe').focus();
+  track('signup_opened',{method:'embedded'});
 });
 bind('gField',v=>{fd=v});
 
