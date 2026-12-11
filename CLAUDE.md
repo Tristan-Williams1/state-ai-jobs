@@ -13,7 +13,7 @@ A public job board for California and New York state roles working on frontier A
 - `index.html`: markup, styles and the Content-Security-Policy `<meta>` tag.
 - `app.js`: CSV loading, parsing, filters and rendering. After editing it, bump the `?v=` number on its `<script>` tag in `index.html`, or visitors may keep the old copy for up to 10 minutes.
 - `analytics.js`: loads PostHog for anonymous visit and click counts. Bump its `?v=` number too after editing it.
-- `CNAME`: holds `stateaisafetyjobs.org`. Never delete or rename it: that takes the custom domain offline.
+- `CNAME`: holds `stateaisafetyjobs.org`. Never delete or rename it: that takes the custom domain offline. The old domain, stateaijobs.org, redirects here through Porkbun's URL forwarding, not through this repo. Both domains are verified for the secureaiproject GitHub organization: keep their `_github-pages-challenge-secureaiproject` TXT records.
 - `README.md`: a short public explanation for anyone browsing the repo.
 
 ## Rules
@@ -30,6 +30,7 @@ A public job board for California and New York state roles working on frontier A
 - SAIP doesn't hire for these agencies or place people. Say "talent database" (not "candidate list"), "Get updates" (not "Get matched"), and say we'll reach out about opportunities that could be a fit (not "we'll match you" or "we'll tell you about every role"). Keep the page neutral about individual roles: no explainers on why a team or role matters.
 - People with questions before applying can email implementation@secureaiproject.org (linked in "Before you apply").
 - Keep "Not affiliated with or endorsed by any state agency" in the footer.
+- Keep the About note that role summaries are written with AI from each official posting.
 - Who does what: the California and New York attorneys general enforce the laws. Cal OES receives California's critical safety incident reports. A new office at New York's Department of Financial Services administers the RAISE Act, which takes effect January 1, 2027. Don't call DFS or Cal OES "enforcers", and don't call these "the first" or "the only" state AI safety laws.
 - Keep sentences short and plain. Use American spelling.
 
