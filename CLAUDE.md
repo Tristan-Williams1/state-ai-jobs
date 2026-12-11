@@ -1,6 +1,6 @@
-# State AI Safety Jobs (stateaijobs.org)
+# State AI Safety Jobs (stateaisafetyjobs.org)
 
-A public job board for California and New York state roles working on frontier AI safety law (SB 53 and the RAISE Act). Maintained by Secure AI Project (SAIP). This repo is public, and GitHub Pages serves every file in it at https://stateaijobs.org/. A change merged to `main` goes live in about a minute.
+A public job board for California and New York state roles working on frontier AI safety law (SB 53 and the RAISE Act). Maintained by Secure AI Project (SAIP). This repo is public, and GitHub Pages serves every file in it at https://stateaisafetyjobs.org/. A change merged to `main` goes live in about a minute.
 
 ## How it works
 
@@ -13,7 +13,7 @@ A public job board for California and New York state roles working on frontier A
 - `index.html`: markup, styles and the Content-Security-Policy `<meta>` tag.
 - `app.js`: CSV loading, parsing, filters and rendering. After editing it, bump the `?v=` number on its `<script>` tag in `index.html`, or visitors may keep the old copy for up to 10 minutes.
 - `analytics.js`: loads PostHog for anonymous visit and click counts. Bump its `?v=` number too after editing it.
-- `CNAME`: holds `stateaijobs.org`. Never delete or rename it: that takes the custom domain offline.
+- `CNAME`: holds `stateaisafetyjobs.org`. Never delete or rename it: that takes the custom domain offline.
 - `README.md`: a short public explanation for anyone browsing the repo.
 
 ## Rules

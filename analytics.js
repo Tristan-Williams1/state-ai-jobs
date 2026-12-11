@@ -1,4 +1,4 @@
-// Visit and click counts for stateaijobs.org, sent to Secure AI Project's PostHog project (US cloud).
+// Visit and click counts for stateaisafetyjobs.org, sent to Secure AI Project's PostHog project (US cloud).
 // Privacy: cookieless mode (no cookies or local storage), no session recordings, no surveys.
 // PostHog's project settings also discard IP addresses and use cookieless server hashing.
 // The project token below is a public, write-only key. It's meant to sit in website code.
