@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2YMKZyLBlvkGlLNzzL8nBveu26RZN62Zlj0pMhgSa00='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://docs.google.com https://*.googleusercontent.com; frame-src https://airtable.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZzDZdLWHCjm0OAPnEQ7L+7Ck8hyKH5gn9L5IL4hgjB4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://docs.google.com https://*.googleusercontent.com; frame-src https://airtable.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>State AI Safety Jobs: CA and NY roles under SB 53 and the RAISE Act</title>
@@ -108,7 +108,7 @@ a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
 <header class="nav">
     <div class="wrap">
       <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 2.5h9M1.5 6h9M1.5 9.5h5.5" stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round"/></svg></span>State AI Safety Jobs</a>
-      <nav aria-label="Page sections"><a href="#roles">Open roles</a><a href="#join">Get matched</a><a href="#about">About</a></nav>
+      <nav aria-label="Page sections"><a href="#roles">Open roles</a><a href="#join">Get updates</a><a href="#about">About</a></nav>
     </div>
 </header>
 <main id="main">
@@ -126,7 +126,7 @@ a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
 </div>
 
 <style>
-/* Candidate list signup */
+/* Talent database signup */
 .join{padding-block:clamp(32px,4.5vw,64px)}
 .panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
 .pitch{padding:clamp(24px,3.4vw,44px)}
@@ -150,9 +150,9 @@ a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
 <section id="join" class="join band" aria-labelledby="hJoin">
   <div class="wrap panel">
     <div class="pitch">
-      <span class="eyebrow">Candidate list</span>
-      <h2 id="hJoin">Get matched as new roles open</h2>
-      <p>Several of these teams are brand new and still growing. Join Secure AI Project's candidate list and we'll tell you when a role fits your background.</p>
+      <span class="eyebrow">Talent database</span>
+      <h2 id="hJoin">Get updates as new roles open</h2>
+      <p>Several of these teams are brand new and still growing. Join Secure AI Project's talent database, and we may reach out about opportunities that fit your background.</p>
       <button type="button" class="cta" id="showForm" aria-controls="formbox">Sign up here<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="small">Or <a href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form" target="_blank" rel="noopener">open the form in a new tab<span class="sr"> (opens in new tab)</span></a>.</p>
     </div>
@@ -271,7 +271,7 @@ body:has(#msg .err) .upd i{display:none}
       </div>
       <div class="list" id="rel" aria-busy="true"><p class="empty">Loading open roles…</p></div>
     </section>
-    <noscript><p class="err">This list needs JavaScript to load the latest roles. You can still <a href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form">join our candidate list</a>.</p></noscript>
+    <noscript><p class="err">This list needs JavaScript to load the latest roles. You can still <a href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form">join our talent database</a>.</p></noscript>
   </div>
 </section>
 
@@ -428,7 +428,7 @@ const draw=()=>{
     const list=pick.filter(r=>r.tier===id);
     $(id).innerHTML=list.length?list.map(row).join('')
       :filtered?`<p class="empty">No roles in this section match your filters.${resetBtn}</p>`
-      :'<p class="empty">No open roles here right now. <a href="#join">Join the candidate list</a> and we\'ll tell you when one opens.</p>';
+      :'<p class="empty">No open roles here right now. <a href="#join">Join our talent database</a> and we may reach out when one opens.</p>';
     $(id+'N').textContent=String(list.length);
     $(id).removeAttribute('aria-busy');
   }
@@ -454,7 +454,7 @@ $('showForm').addEventListener('click',()=>{
   if(!box.querySelector('iframe')){
     const f=document.createElement('iframe');
     f.src='https://airtable.com/embed/appRgfGy30cw2pGil/pag782FARZKkf6D01/form';
-    f.title='Secure AI Project candidate signup form';
+    f.title='Secure AI Project talent database signup form';
     box.replaceChildren(f);box.classList.add('on');
   }
   box.querySelector('iframe').focus();
@@ -473,7 +473,7 @@ const figures=()=>{
 
 const fail=()=>{
   failed=true;
-  $('msg').innerHTML=`<div class="err"><strong>We couldn't load the open roles just now.</strong><p>Please refresh the page in a minute. In the meantime you can <a href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">join our candidate list</a> and we'll tell you about roles as agencies post them.</p></div>`;
+  $('msg').innerHTML=`<div class="err"><strong>We couldn't load the open roles just now.</strong><p>Please refresh the page in a minute. In the meantime you can <a href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">join our talent database</a>.</p></div>`;
   for(const id of ['core','rel']){$(id).innerHTML='<p class="empty">Roles are unavailable right now.</p>';$(id).removeAttribute('aria-busy')}
   $('fCount').textContent='–';$('fNext').textContent='–';
 };
