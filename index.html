@@ -2,195 +2,317 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2YMKZyLBlvkGlLNzzL8nBveu26RZN62Zlj0pMhgSa00='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://docs.google.com https://*.googleusercontent.com; frame-src https://airtable.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>State AI Safety Jobs</title>
-<meta name="description" content="Open roles at the California and New York agencies enforcing the first state laws on frontier AI safety, SB 53 and the RAISE Act. Maintained by Secure AI Project.">
-<meta property="og:title" content="State AI Safety Jobs">
-<meta property="og:description" content="Open roles at the agencies enforcing California's SB 53 and New York's RAISE Act.">
+<title>State AI Safety Jobs: CA and NY roles under SB 53 and the RAISE Act</title>
+<link rel="canonical" href="https://stateaijobs.org/">
+<meta name="description" content="Legal, technical and policy jobs at the California and New York agencies enforcing SB 53 and the RAISE Act, the states' frontier AI safety laws.">
+<meta property="og:title" content="Help enforce California's and New York's AI safety laws">
+<meta property="og:description" content="Open legal, technical and policy roles at the agencies enforcing and administering SB 53 and the RAISE Act. Maintained by Secure AI Project.">
+<meta property="og:url" content="https://stateaijobs.org/">
+<meta property="og:site_name" content="State AI Safety Jobs">
+<meta name="twitter:card" content="summary">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23e6f5c8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d12'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='21' r='2.5' fill='%233b6cf6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a public job board for candidates, calm and exact
-   IDEA a transit timetable: closing dates hang in a left column like departure times
-   PICTURE the live list of open roles itself, sorted by deadline, at the top
-   COLOUR deep transit green header, white body, lime-white highlights, coral for closing soon
-   TYPE Inter Tight 700 for dates and titles + Inter for text
-   LAYOUT green band with title and figures; signup band; filters; timetable rows; on phones date sits above each role */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1613);--ink:light-dark(#0d1f1b,#e6efeb);--mute:light-dark(#4a5d57,#9db1aa);--line:light-dark(#d6e0db,#22332d);--soft:light-dark(#f1f6f3,#111f1b);--hdr:light-dark(#00463c,#08362e);--lime:#e6f5c8;--hot:light-dark(#b8361f,#ff8b77);--hotbg:light-dark(#ffe3dd,#3a1a14);--link:light-dark(#00463c,#bfe8a0)}
+/* DIRECTION  crisp civic-tech: neutral cool greys, one cobalt accent, hairline rules
+   TYPE       Geist (one family) with tabular figures for dates, pay and counts
+   LAYOUT     sticky hairline nav; open hero on a faint grid; signup panel; filter chips; ledger-style role rows
+   MOTION     short fades on load and filter, arrow nudge on hover; all off under reduced motion */
+:root{
+  color-scheme:light dark;
+  --bg:#ffffff;--bg2:#f6f7f9;--raise:#ffffff;
+  --ink:#0b0d12;--ink2:#373d49;--mute:#5a616e;
+  --line:#e3e6eb;--line2:#cdd2da;
+  --acc:#1d4ed8;--accsoft:#eef2ff;--accbtn:#1d4ed8;--accbtn-ink:#ffffff;
+  --hot:#b42318;--hotbg:#fef1f0;--hotline:#f8cbc6;
+  --live:#12a150;
+  --grid:rgba(11,13,18,.06);--glow:rgba(29,78,216,.10);
+  --navbg:rgba(255,255,255,.82);
+  --shadow:0 1px 2px rgba(11,13,18,.05),0 8px 24px -12px rgba(11,13,18,.12);
+  --font:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a0b0e;--bg2:#101217;--raise:#14171d;
+  --ink:#eef0f4;--ink2:#c5cad3;--mute:#9aa1ad;
+  --line:#1f232b;--line2:#2e333d;
+  --acc:#8fb0ff;--accsoft:#141c33;--accbtn:#8fb0ff;--accbtn-ink:#0a0b0e;
+  --hot:#ff8f86;--hotbg:#2a1213;--hotline:#4d2124;
+  --live:#3ad07a;
+  --grid:rgba(255,255,255,.05);--glow:rgba(91,135,255,.14);
+  --navbg:rgba(10,11,14,.78);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-a{color:var(--link)}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:#00463c;padding:8px 14px;border-radius:6px;z-index:10}
-.skip:focus{left:8px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"ss01" off}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;color:var(--ink)}
+a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.skip{position:absolute;left:-999px;top:10px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{left:10px}
+.tn{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<a class="skip" href="#roles">Skip to open roles</a>
+<span id="top"></span><a class="skip" href="#roles">Skip to open roles</a>
 
 <style>
-.hdr{background:var(--hdr);color:#fff}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-bottom:clamp(28px,5vw,56px)}
-.brand{font:700 18px/1.2 "Inter Tight",Inter,sans-serif;color:var(--lime);text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-.top nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
-.top nav a:hover,.top nav a:focus-visible{border-color:var(--lime);outline:none}
-.hdr h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;text-wrap:balance;max-width:17em}
-.lede{font-size:17px;max-width:40em;margin:18px 0 0;color:#e8f2ee}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(230,245,200,.35)}
-.figs div{padding:16px 20px 4px 0}
-.figs .big{display:block;font-size:clamp(30px,3.6vw,40px);line-height:1.05;color:var(--lime);white-space:nowrap}
-.figs span:last-child{font-size:14px;color:#d3e6de}
+/* Top bar */
+.nav{position:sticky;top:0;z-index:20;background:var(--navbg);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;min-height:60px;padding-block:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark{width:22px;height:22px;flex:none;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.mark svg{display:block}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-inline:-10px}
+.nav nav a{color:var(--ink2);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 10px;border-radius:8px;transition:color .15s,background-color .15s}
+.nav nav a:hover{color:var(--ink);background:var(--bg2)}
+@media(max-width:700px){.nav{position:static;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}html{scroll-padding-top:16px}
+  .nav .wrap{padding-block:12px 4px}.nav nav{width:100%;margin-inline:0;justify-content:space-between;gap:0 4px}.nav nav a{padding:10px 0;font-size:13.5px}.nav nav a:hover{background:transparent}}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);padding-top:clamp(48px,8vw,112px);padding-bottom:clamp(36px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 80% at 78% 0%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 75% 80% at 78% 0%,#000 15%,transparent 72%)}
+.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:780px;height:520px;right:-180px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;margin-bottom:24px;box-shadow:0 1px 2px rgba(11,13,18,.04)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.hero h1{font-size:clamp(36px,5.4vw,66px);line-height:1.02;letter-spacing:-.038em;font-weight:600;max-width:14.5em;text-wrap:balance}
+.lede{font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:38em;margin:22px 0 0;color:var(--ink2);text-wrap:pretty}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.figs>div{padding:22px 24px 4px;border-left:1px solid var(--line)}
+.figs>div:first-child{padding-left:0;border-left:0}
+.figs .big{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1;font-weight:600;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.figs .big+span{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:var(--mute)}
+@media(max-width:640px){
+  .figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .figs>div:nth-child(3){grid-column:1/-1;padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:18px}
+  .figs>div:nth-child(2){padding-right:0}
+}
 </style>
-<header class="hdr band">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="#roles">State AI Safety Jobs</a>
-      <nav aria-label="Page sections"><a href="#join">Join the candidate list</a><a href="#roles">Open roles</a><a href="#about">About this list</a></nav>
+<header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 2.5h9M1.5 6h9M1.5 9.5h5.5" stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round"/></svg></span>State AI Safety Jobs</a>
+      <nav aria-label="Page sections"><a href="#roles">Open roles</a><a href="#join">Get matched</a><a href="#about">About</a></nav>
     </div>
-    <h1>Help enforce the first state laws on frontier AI safety</h1>
-    <p class="lede">California's SB 53 and New York's RAISE Act require the largest AI developers to publish safety frameworks and report critical safety incidents. The agencies enforcing them are hiring now. These are the open roles we know of.</p>
-    <div class="figs">
-      <div><span class="big" id="fCount">–</span><span>open roles</span></div>
-      <div><span class="big" id="fNext">–</span><span id="fNextSub">next deadline</span></div>
-      <div><span class="big">CA &amp; NY</span><span>Attorneys General, Cal OES, NY DFS</span></div>
-    </div>
-  </div>
 </header>
+<main id="main">
+<div class="hero band">
+    <div class="wrap">
+      <span class="tag"><i aria-hidden="true"></i>SB 53 · RAISE Act</span>
+      <h1>Help enforce California's and New York's AI safety laws</h1>
+      <p class="lede">California's SB 53 and New York's RAISE Act require the largest AI developers to publish how they manage catastrophic risks and to report critical safety incidents to the state. The attorneys general enforce both laws. Cal OES receives California's incident reports, and a new office at New York's Department of Financial Services administers the RAISE Act, which takes effect January 1, 2027. These teams are hiring now. Below are the open roles we know of.</p>
+      <div class="figs">
+        <div><span class="big" id="fCount">…</span><span>open roles</span></div>
+        <div><span class="big" id="fNext">…</span><span id="fNextSub">next deadline</span></div>
+        <div><span class="big">CA &amp; NY</span><span>Attorneys General, Cal OES, NY DFS</span></div>
+      </div>
+    </div>
+</div>
 
 <style>
-.join{background:var(--soft);border-bottom:1px solid var(--line)}
-.join .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,4vw,56px);align-items:start}
-.join h2{font-size:clamp(24px,3vw,30px);line-height:1.1;text-wrap:balance}
-.join p{margin:12px 0 0;max-width:30em}
-.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:22px;background:var(--hdr);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
-.cta:hover{filter:brightness(1.15)}
-.cta:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.small{font-size:14px;color:var(--mute)}
-.formbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+/* Candidate list signup */
+.join{padding-block:clamp(32px,4.5vw,64px)}
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
+.pitch{padding:clamp(24px,3.4vw,44px)}
+.join h2{font-size:clamp(26px,3vw,34px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance;margin-top:10px}
+.join p{margin:14px 0 0;max-width:30em;color:var(--ink2);font-size:17px}
+.cta{border:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:26px;padding:0 20px;border-radius:10px;background:var(--accbtn);color:var(--accbtn-ink);font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 1px 2px rgba(11,13,18,.12),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s,filter .15s}
+.cta:hover{filter:brightness(1.08)}
+.cta:active{transform:translateY(1px)}
+.cta svg,.go svg{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.cta:hover svg,.go:hover svg{transform:translateX(3px)}
+.join p.small{font-size:14px;color:var(--mute);margin-top:14px}
+.formbox{background:var(--raise);border-left:1px solid var(--line);display:grid}
+.formbox.on{background:#fff}
+.formph{align-self:center;justify-self:center;max-width:26em;padding:40px 28px;text-align:center;color:var(--mute);font-size:15px}
+.formph svg{color:var(--line2);margin-bottom:10px}
+.formph p{margin:0 auto;max-width:none;color:var(--mute);font-size:15px}
+.join p.small a{color:var(--acc)}
 .formbox iframe{display:block;width:100%;height:620px;border:0;background:transparent}
-@media(max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}.formbox iframe{height:560px}}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}.formbox{border-left:0;border-top:1px solid var(--line)}.formbox iframe{height:560px}}
 </style>
 <section id="join" class="join band" aria-labelledby="hJoin">
-  <div class="wrap">
-    <div>
-      <h2 id="hJoin">Not seeing the right role?</h2>
-      <p>Join our candidate list and we'll match you to roles as agencies post them.</p>
-      <a class="cta" href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form" target="_blank" rel="noopener">Open the signup form</a>
-      <p class="small">If the form doesn't show here, use the button to open it in a new tab.</p>
+  <div class="wrap panel">
+    <div class="pitch">
+      <span class="eyebrow">Candidate list</span>
+      <h2 id="hJoin">Get matched as new roles open</h2>
+      <p>Several of these teams are brand new and still growing. Join Secure AI Project's candidate list and we'll tell you when a role fits your background.</p>
+      <button type="button" class="cta" id="showForm" aria-controls="formbox">Sign up here<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="small">Or <a href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form" target="_blank" rel="noopener">open the form in a new tab<span class="sr"> (opens in new tab)</span></a>.</p>
     </div>
-    <div class="formbox">
-      <iframe src="https://airtable.com/embed/appRgfGy30cw2pGil/pag782FARZKkf6D01/form" title="Secure AI Project candidate signup form" loading="eager"></iframe>
+    <div class="formbox" id="formbox">
+      <div class="formph">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <p>The signup form opens here when you choose <strong>Sign up here</strong>. It's hosted by Airtable, and your answers go to Secure AI Project.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
+/* Filters */
+.bar{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;padding-block:18px;border-block:1px solid var(--line)}
 .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.grp b{font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
-.grp button{font:500 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.grp button:hover{border-color:var(--hdr)}
-.grp button[aria-pressed=true]{background:var(--hdr);border-color:var(--hdr);color:#fff}
-.grp button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.upd{margin-left:auto;font-size:14px;color:var(--mute)}
+.grp b{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:8px}
+.grp button{font:500 14.5px/1 var(--font);min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.grp button:hover{border-color:var(--ink2);color:var(--ink)}
+.grp button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
+.grp button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.upd{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute)}
+.upd i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--live);flex:none}
+.upd i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
 @media(max-width:600px){.upd{margin-left:0}}
+.shown{margin:14px 0 0;font-size:14px;color:var(--mute);min-height:1.4em}
+.shown button,.empty button{font:inherit;color:var(--acc);background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body:has(#msg .err) .upd i{display:none}
 </style>
-<main id="roles" class="band" style="padding-top:0">
+<section id="roles" class="band" style="padding-top:0" tabindex="-1" aria-label="Open roles">
   <div class="wrap">
     <div class="bar" role="group" aria-label="Filter roles">
-      <div class="grp" id="gState"><b>State</b>
+      <div class="grp" id="gState" role="group" aria-labelledby="lState"><b id="lState">State</b>
         <button type="button" data-v="all" aria-pressed="true">All</button>
         <button type="button" data-v="CA" aria-pressed="false">California</button>
         <button type="button" data-v="NY" aria-pressed="false">New York</button>
       </div>
-      <div class="grp" id="gField"><b>Field</b>
+      <div class="grp" id="gField" role="group" aria-labelledby="lField"><b id="lField">Field</b>
         <button type="button" data-v="all" aria-pressed="true">All</button>
         <button type="button" data-v="legal" aria-pressed="false">Legal</button>
         <button type="button" data-v="tech" aria-pressed="false">Technical</button>
         <button type="button" data-v="policy" aria-pressed="false">Policy and research</button>
       </div>
-      <span class="upd" id="upd">Updated automatically from our tracker</span>
+      <span class="upd"><i aria-hidden="true"></i><span id="upd">Updated automatically from our tracker</span></span>
     </div>
 
 <style>
-.sec{margin-top:clamp(28px,4vw,48px)}
-.sec h2{font-size:28px;line-height:1.1}
-.sec>p{margin:6px 0 4px;color:var(--mute);max-width:44em}
-.role{display:grid;grid-template-columns:9.5rem minmax(0,1fr) auto;gap:10px 28px;padding:26px 0;border-top:1px solid var(--line)}
+/* Role sections and rows */
+.sec{margin-top:clamp(40px,5vw,64px)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-bottom:18px}
+.sec h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;letter-spacing:-.028em;display:flex;align-items:center;gap:12px}
+.count{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink2);font-variant-numeric:tabular-nums}
+.count:empty{display:none}
+.sechead p{margin:0;color:var(--mute);max-width:44em;font-size:15px}
+.list{border-bottom:1px solid var(--line)}
+.role{display:grid;grid-template-columns:8.75rem minmax(0,1fr) auto;grid-template-areas:"when main go";gap:10px 36px;padding:26px 16px;margin-inline:-16px;border-top:1px solid var(--line);border-radius:2px;transition:background-color .2s}
+.role:hover{background:var(--bg2)}
 .list>.role:first-child{border-top-color:var(--ink)}
-.when .big{display:block;font-size:30px;line-height:1.05;white-space:nowrap}
-.when .yr{display:block;font-size:14px;color:var(--mute)}
-.left{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--mute)}
-.left.hot{color:var(--hot);background:var(--hotbg);padding:3px 9px;border-radius:12px}
-.org{font-size:14px;color:var(--mute);margin:0 0 4px}
-.org strong{color:var(--ink);font-weight:600}
-.role h3{font-size:21px;line-height:1.2}
-.does{margin:8px 0 0;max-width:44em}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.chips li{font-size:14px;padding:4px 11px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
-.chips .pay{font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .role{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+  .role:nth-child(2){animation-delay:.04s}.role:nth-child(3){animation-delay:.08s}.role:nth-child(4){animation-delay:.12s}
+  .role:nth-child(5){animation-delay:.16s}.role:nth-child(6){animation-delay:.2s}.role:nth-child(n+7){animation-delay:.24s}
+}
+.role>.main{grid-area:main}.role>.when{grid-area:when}.role>.go{grid-area:go}
+.when .big{display:block;font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.when .big.nd{font-size:18px;white-space:normal;line-height:1.2}
+.when .yr{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-top:2px}
+.left{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.left.hot{color:var(--hot);background:var(--hotbg);border:1px solid var(--hotline);padding:2px 9px 2px 8px;border-radius:999px;font-weight:600}
+.left.hot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.main{display:flex;flex-direction:column}.main>h3{order:2}.main>.org{order:1}.main>.does,.main>.chips,.main>.req{order:3}
+.org{font-size:14px;line-height:1.5;color:var(--mute);margin:0 0 6px}
+.org strong{color:var(--ink2);font-weight:600}
+.role h3{font-size:clamp(18px,1.7vw,20px);line-height:1.3;letter-spacing:-.018em;text-wrap:pretty}
+.does{margin:8px 0 0;max-width:46em;color:var(--ink2);font-size:15.5px;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:13.5px;line-height:1.4;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line2);color:var(--ink2);font-variant-numeric:tabular-nums}
+.chips .pay{font-weight:500}
 .req{margin:12px 0 0;max-width:46em;font-size:15px}
-.req summary{cursor:pointer;font-weight:600;color:var(--link);min-height:32px;display:flex;align-items:center}
-.req summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.req p{margin:6px 0 0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-line}
-.go{align-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--hdr);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.go:hover{filter:brightness(1.15)}
-.go:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.req summary{cursor:pointer;font-weight:500;color:var(--acc);min-height:40px;display:inline-flex;align-items:center;gap:8px;list-style:none;border-radius:6px}
+.req summary::-webkit-details-marker{display:none}
+.req summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.req[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.req summary:hover{text-decoration:underline;text-underline-offset:3px}
+.req p{margin:8px 0 0;padding:12px 14px;border-left:2px solid var(--line2);background:var(--bg2);border-radius:0 8px 8px 0;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-line;font-size:14.5px}
+.go{align-self:start;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--line2);background:var(--raise);color:var(--ink);font-weight:500;font-size:14.5px;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.go:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.go .pdf{font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 5px;border-radius:4px;border:1px solid currentColor;opacity:.75}
 .empty{padding:28px 0;margin:0;color:var(--mute);border-top:1px solid var(--line)}
-.err{padding:20px 22px;margin-top:28px;border-radius:12px;background:var(--hotbg);color:var(--ink);border:1px solid var(--line)}
+.err{padding:18px 20px;margin-top:28px;border-radius:10px;background:var(--hotbg);color:var(--ink);border:1px solid var(--hotline);border-left:3px solid var(--hot)}
 .err strong{color:var(--hot)}
 .err p{margin:6px 0 0}
-@media(max-width:760px){.role{grid-template-columns:minmax(0,1fr)}.when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.when .big{display:inline;font-size:24px}.left{margin-top:0}.go{justify-self:start}}
+@media(max-width:760px){
+  .role{grid-template-columns:minmax(0,1fr);grid-template-areas:"when" "main" "go";gap:12px;padding:22px 0;margin-inline:0}
+  .role:hover{background:transparent}
+  .when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+  .when .big{display:inline;font-size:20px}.when .yr{display:inline;margin:0}
+  .left{margin-top:0}.go{justify-self:start}
+}
 </style>
+    <p id="shown" class="shown" role="status" aria-live="polite"></p>
     <div id="msg" role="status" aria-live="polite"></div>
     <section class="sec" aria-labelledby="hCore">
-      <h2 id="hCore">Core enforcement roles</h2>
-      <p>Positions in the units that enforce or implement SB 53 and the RAISE Act.</p>
-      <div class="list" id="core"><p class="empty">Loading open roles…</p></div>
+      <div class="sechead">
+        <h2 id="hCore">Roles working directly on SB 53 and the RAISE Act <span class="count" id="coreN"></span></h2>
+        <p>In the teams that enforce or administer the laws, such as the NY Attorney General's new AI unit (ASSET), DFS's RAISE Act office, and AI work at the California Attorney General and Cal OES.</p>
+      </div>
+      <div class="list" id="core" aria-busy="true"><p class="empty">Loading open roles…</p></div>
     </section>
     <section class="sec" aria-labelledby="hRel">
-      <h2 id="hRel">Related roles</h2>
-      <p>Positions next to that work, such as senior advisors and neighboring bureaus.</p>
-      <div class="list" id="rel"><p class="empty">Loading open roles…</p></div>
+      <div class="sechead">
+        <h2 id="hRel">Related roles at the same agencies <span class="count" id="relN"></span></h2>
+        <p>Advisors, sister bureaus and internships that work alongside those teams or on wider tech policy. Good experience, though not mainly about these laws.</p>
+      </div>
+      <div class="list" id="rel" aria-busy="true"><p class="empty">Loading open roles…</p></div>
     </section>
     <noscript><p class="err">This list needs JavaScript to load the latest roles. You can still <a href="https://airtable.com/appRgfGy30cw2pGil/pag782FARZKkf6D01/form">join our candidate list</a>.</p></noscript>
   </div>
-</main>
+</section>
 
 <style>
-.about{background:var(--soft);border-top:1px solid var(--line)}
-.about h2{font-size:28px;line-height:1.1;margin-bottom:20px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:24px 48px}
-.cols h3{font-size:18px;margin-bottom:6px}
-.cols p{margin:0 0 10px;max-width:40em}
-footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+/* About and footer */
+.about{background:var(--bg2);border-top:1px solid var(--line)}
+.about h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;letter-spacing:-.028em;margin:10px 0 32px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:32px 56px}
+.cols>div{border-top:1px solid var(--line2);padding-top:20px}
+.cols h3{font-size:17px;letter-spacing:-.012em;margin-bottom:10px}
+.cols p{margin:0 0 12px;max-width:40em;color:var(--ink2);font-size:15.5px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+footer .mark{width:18px;height:18px;border-radius:5px}
+footer a{color:inherit}
 </style>
-<section id="about" class="about band">
+<section id="about" class="about band" aria-labelledby="hAbout">
   <div class="wrap">
-    <h2>About this list</h2>
+    <span class="eyebrow">About</span>
+    <h2 id="hAbout">About this list</h2>
     <div class="cols">
       <div>
+        <h3>Why these jobs matter</h3>
+        <p>A law works only as well as it's enforced. These teams will decide how SB 53 and the RAISE Act work in practice, and several of them are brand new.</p>
+      </div>
+      <div>
         <h3>How roles are chosen</h3>
-        <p>We check postings at the California Department of Justice, Cal OES, the New York Attorney General and the New York Department of Financial Services, plus fellowships placed in those agencies. A role is listed when its posting or its unit's remit covers enforcing or implementing frontier AI safety law.</p>
-        <p>New roles appear here as we find them, and roles drop off automatically once their closing date passes.</p>
+        <p>We check job postings at the California Department of Justice, Cal OES, the New York Attorney General and the New York Department of Financial Services, plus fellowships that place people in those agencies. Roles in the first section sit in teams that enforce or administer SB 53 or the RAISE Act. Related roles are at the same agencies, in teams that work alongside them or on wider technology policy.</p>
+        <p>New roles appear here as we find them. Roles drop off after their closing date, and roles with no set deadline stay listed until we learn they're filled.</p>
       </div>
       <div>
         <h3>Before you apply</h3>
-        <p>We don't work for these agencies and aren't part of their hiring. Apply through each official posting, and confirm deadlines and requirements there, since agencies change them.</p>
-        <p>Most roles require US work authorization. The New York Attorney General's attorney roles also require US citizenship and New York residency, or a plan to move.</p>
+        <p>We don't work for these agencies and play no part in their hiring. Apply through each official posting, and check deadlines and requirements there, because agencies change them.</p>
+        <p>All roles require US work authorization, and many say they won't sponsor visas. New York Attorney General attorney roles also require US citizenship and New York residency (or a plan to move), and California Deputy Attorney General roles require active California State Bar membership.</p>
+        <p>New to California state hiring? Many California state jobs require you to pass an online exam to get on an eligibility list before you can be hired. The posting explains how.</p>
       </div>
     </div>
   </div>
 </section>
-<footer><div class="wrap">Maintained by Secure AI Project. Not affiliated with any state agency.</div></footer>
+</main>
+<footer><div class="wrap"><span class="mark" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M1.5 2.5h9M1.5 6h9M1.5 9.5h5.5" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Maintained by <a href="https://secureaiproject.org/">Secure AI Project</a>. Not affiliated with or endorsed by any state agency.</span></div></footer>
 
 <script>
 {
@@ -232,7 +354,8 @@ const parseDate=s=>{
 };
 const days=d=>d?Math.round((d-today)/864e5):Infinity;
 const mon=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const leftTxt=n=>n===0?'Closes today':n===1?'1 day left':n+' days left';
+const leftTxt=n=>n===0?'Closes today':n===1?'Closes tomorrow':n<=10?'Closes in '+n+' days':n+' days left';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
 const AGENCY={
   'NY|attorney general':'New York Attorney General',
@@ -270,36 +393,53 @@ const toRoles=rows=>{
     .sort((a,b)=>days(a.close)-days(b.close)||a.title.localeCompare(b.title));
 };
 
+// Static, data-free SVG arrow for the posting button.
+const ARROW='<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 const row=r=>{
   const n=days(r.close);
   const when=r.close
-    ?`<span class="big">${esc(mon(r.close))}</span>${r.close.getFullYear()!==today.getFullYear()?`<span class="yr">${r.close.getFullYear()}</span>`:''}<span class="left${n<=10?' hot':''}">${esc(leftTxt(n))}</span>`
-    :`<span class="big">Rolling</span><span class="left">Open until filled</span>`;
-  const chips=r.pay?`<ul class="chips"><li class="pay">${esc(r.pay)}</li></ul>`:'';
+    ?`<span class="sr">Closes </span><time class="big" datetime="${iso(r.close)}">${esc(mon(r.close))}</time>${r.close.getFullYear()!==today.getFullYear()?`<span class="yr">${r.close.getFullYear()}</span>`:''}<span class="left${n<=10?' hot':''}">${esc(leftTxt(n))}</span>`
+    :`<span class="big nd">No set deadline</span><span class="left">Reviewed as received</span>`;
+  const chips=r.pay?`<ul class="chips"><li class="pay"><span class="sr">Salary: </span>${esc(r.pay)}</li></ul>`:'';
   const req=r.req?`<details class="req"><summary>Requirements and how to apply</summary><p>${esc(r.req)}</p></details>`:'';
-  const go=r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">View posting</a>`:'';
+  const pdf=r.url&&/\.pdf$/i.test(new URL(r.url).pathname);
+  const go=r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">View official posting<span class="sr"> for ${esc(r.title)}${pdf?', PDF':''} (opens in new tab)</span>${pdf?'<span class="pdf" aria-hidden="true">PDF</span>':''}${ARROW}</a>`:'';
   return `<article class="role">
-    <div class="when">${when}</div>
-    <div>
-      <p class="org"><strong>${esc(r.agency)}</strong>${r.unit?', '+esc(r.unit):''}</p>
+    <div class="main">
       <h3>${esc(r.title)}</h3>
+      <p class="org"><strong>${esc(r.agency)}</strong>${r.unit?', '+esc(r.unit):''}</p>
       ${r.does?`<p class="does">${esc(r.does)}</p>`:''}
       ${chips}
       ${req}
     </div>
+    <div class="when">${when}</div>
     ${go}
   </article>`;
 };
 
 let open=[],st='all',fd='all',failed=false;
+const resetBtn='<button type="button" data-reset>Show all roles</button>';
 const draw=()=>{
   if(failed)return;
+  const filtered=st!=='all'||fd!=='all';
   const pick=open.filter(r=>(st==='all'||r.st===st)&&(fd==='all'||r.field===fd));
   for(const id of ['core','rel']){
     const list=pick.filter(r=>r.tier===id);
-    $(id).innerHTML=list.length?list.map(row).join(''):'<p class="empty">No open roles match these filters.</p>';
+    $(id).innerHTML=list.length?list.map(row).join('')
+      :filtered?`<p class="empty">No roles in this section match your filters.${resetBtn}</p>`
+      :'<p class="empty">No open roles here right now. <a href="#join">Join the candidate list</a> and we\'ll tell you when one opens.</p>';
+    $(id+'N').textContent=String(list.length);
+    $(id).removeAttribute('aria-busy');
   }
+  $('shown').innerHTML=filtered?`Showing ${pick.length} of ${open.length} open roles.${resetBtn}`:'';
 };
+const resetAll=()=>{
+  st='all';fd='all';
+  for(const g of ['gState','gField'])for(const x of $(g).querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v==='all'));
+  draw();
+};
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
 const bind=(gid,set)=>{
   const g=$(gid);
   g.addEventListener('click',e=>{
@@ -309,6 +449,16 @@ const bind=(gid,set)=>{
   });
 };
 bind('gState',v=>{st=v});
+$('showForm').addEventListener('click',()=>{
+  const box=$('formbox');
+  if(!box.querySelector('iframe')){
+    const f=document.createElement('iframe');
+    f.src='https://airtable.com/embed/appRgfGy30cw2pGil/pag782FARZKkf6D01/form';
+    f.title='Secure AI Project candidate signup form';
+    box.replaceChildren(f);box.classList.add('on');
+  }
+  box.querySelector('iframe').focus();
+});
 bind('gField',v=>{fd=v});
 
 const figures=()=>{
@@ -317,14 +467,15 @@ const figures=()=>{
   if(dated.length){
     const n=days(dated[0].close);
     $('fNext').textContent=mon(dated[0].close);
-    $('fNextSub').textContent='next deadline, '+(n===0?'today':'in '+n+(n===1?' day':' days'));
-  }else if(open.length){$('fNext').textContent='Rolling';$('fNextSub').textContent='no fixed deadlines'}
+    $('fNextSub').textContent='next deadline, '+(n===0?'today':n===1?'tomorrow':'in '+n+' days');
+  }else if(open.length){$('fNext').textContent='Rolling';$('fNextSub').textContent='reviewed as received'}
 };
 
 const fail=()=>{
   failed=true;
-  $('msg').innerHTML=`<div class="err"><strong>We couldn't load the list of open roles just now.</strong><p>Please refresh the page in a minute. In the meantime you can <a href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">join our candidate list</a> and we'll tell you about roles as agencies post them.</p></div>`;
-  for(const id of ['core','rel'])$(id).innerHTML='<p class="empty">Roles are unavailable right now.</p>';
+  $('msg').innerHTML=`<div class="err"><strong>We couldn't load the open roles just now.</strong><p>Please refresh the page in a minute. In the meantime you can <a href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">join our candidate list</a> and we'll tell you about roles as agencies post them.</p></div>`;
+  for(const id of ['core','rel']){$(id).innerHTML='<p class="empty">Roles are unavailable right now.</p>';$(id).removeAttribute('aria-busy')}
+  $('fCount').textContent='–';$('fNext').textContent='–';
 };
 
 (async()=>{
