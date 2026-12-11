@@ -1,6 +1,6 @@
 # State AI Safety Jobs
 
-A public job board for California and New York state roles enforcing frontier AI safety law (SB 53 and the RAISE Act). Maintained by Secure AI Project.
+A public job board for California and New York state government roles helping implement state frontier AI safety laws. Maintained by Secure AI Project.
 
 ## How it updates
 

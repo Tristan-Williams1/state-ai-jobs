@@ -113,7 +113,7 @@ const draw=()=>{
     const list=pick.filter(r=>r.tier===id);
     $(id).innerHTML=list.length?list.map(row).join('')
       :filtered?`<p class="empty">No roles in this section match your filters.${resetBtn}</p>`
-      :'<p class="empty">No open roles here right now. <a href="#join">Join our talent database</a> and we may reach out when one opens.</p>';
+      :'<p class="empty">No open roles here right now. <a href="#join">Join our talent database</a> and we will reach out about opportunities that could be a fit for you.</p>';
     $(id+'N').textContent=String(list.length);
     $(id).removeAttribute('aria-busy');
   }
